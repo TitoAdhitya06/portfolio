@@ -247,7 +247,7 @@
           </div>
 
           <!-- Bottom Hero Split: Bio & CTAs Left / Tilted Quick-Spec Card Right -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end pt-6 border-t border-hairline">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-6 border-t border-hairline">
             <div class="lg:col-span-7 space-y-5">
               <p class="text-base sm:text-lg lg:text-[19px] text-ink-secondary leading-relaxed max-w-[58ch] text-pretty">
                 I'm <strong class="font-semibold text-ink">{{ profile.name }}</strong>. I build responsive web systems in Vue.js, Nuxt, and Laravel alongside offline-capable native Android applications in Kotlin and Jetpack Compose.
