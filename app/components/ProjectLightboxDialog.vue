@@ -51,6 +51,7 @@
                 :alt="`${project.title} - ${activeScreen.label}`"
                 :width="activeScreen.width"
                 :height="activeScreen.height"
+                decoding="async"
                 fetchpriority="low"
                 class="block max-h-[380px] w-auto rounded-[14px] object-contain"
               />
@@ -62,6 +63,7 @@
               :alt="`${project.title} - ${activeScreen.label}`"
               :width="activeScreen.width"
               :height="activeScreen.height"
+              decoding="async"
               fetchpriority="low"
               class="block w-full max-h-[420px] object-contain rounded-inner border border-hairline bg-surface"
             />

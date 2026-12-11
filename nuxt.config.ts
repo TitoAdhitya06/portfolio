@@ -11,6 +11,9 @@ const cvVersion = (() => {
   }
 })();
 
+const GOOGLE_FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
@@ -20,17 +23,50 @@ export default defineNuxtConfig({
     cssPath: "~/assets/css/main.css",
   },
 
+  features: {
+    inlineStyles: true,
+  },
+
+  experimental: {
+    payloadExtraction: false,
+  },
+
+  nitro: {
+    compressPublicAssets: {
+      brotli: true,
+      gzip: true,
+    },
+    minify: true,
+  },
+
   runtimeConfig: {
     public: {
-      web3formsAccessKey: "bbaf2b01-5caf-4c6b-b583-6bfbb80cfe06",
+      web3formsAccessKey:
+        process.env.NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "bbaf2b01-5caf-4c6b-b583-6bfbb80cfe06",
       cvVersion,
     },
   },
 
   routeRules: {
+    "/": {
+      prerender: true,
+      headers: {
+        "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+      },
+    },
+    "/images/**": {
+      headers: {
+        "Cache-Control": "public, max-age=31536000, immutable",
+      },
+    },
+    "/favicon.svg": {
+      headers: {
+        "Cache-Control": "public, max-age=86400",
+      },
+    },
     "/CV_Tito_Adhitya_Pratama.pdf": {
       headers: {
-        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Cache-Control": "no-cache, must-revalidate",
       },
     },
   },
@@ -67,8 +103,15 @@ export default defineNuxtConfig({
           crossorigin: "",
         },
         {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap",
+          rel: "preload",
+          as: "style",
+          href: GOOGLE_FONTS_URL,
+          onload: "this.onload=null;this.rel='stylesheet'",
+        },
+      ],
+      noscript: [
+        {
+          innerHTML: `<link rel="stylesheet" href="${GOOGLE_FONTS_URL}">`,
         },
       ],
       script: [

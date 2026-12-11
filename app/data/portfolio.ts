@@ -8,6 +8,24 @@ export interface ProjectScreen {
   theme?: "light" | "dark";
 }
 
+export type ProjectView =
+  | {
+      kind: "single";
+      label: string;
+      captionTitle: string;
+      captionBody: string;
+      screenIndex: number;
+      screen: ProjectScreen;
+    }
+  | {
+      kind: "pair";
+      label: string;
+      captionTitle: string;
+      captionBody: string;
+      screenIndex: number;
+      screens: [ProjectScreen, ProjectScreen];
+    };
+
 export interface ProjectItem {
   id: number;
   index: string;
@@ -22,8 +40,25 @@ export interface ProjectItem {
   highlights: string[];
   github?: string;
   accessLabel: string;
-  isDualPortrait?: boolean;
   screens: ProjectScreen[];
+  views: ProjectView[];
+}
+
+export interface CraftProofImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface CraftProofCard {
+  eyebrow: string;
+  accent: "mint" | "highlighter";
+  meta: string;
+  caption?: string;
+  span?: "wide" | "narrow";
+  layout: "landscape" | "portrait-pair" | "portrait-trio";
+  images: CraftProofImage[];
 }
 
 export interface CraftTrack {
@@ -33,6 +68,8 @@ export interface CraftTrack {
   heading: string;
   summary: string;
   pillars: { title: string; detail: string; stack: string[] }[];
+  proofLayout: "asymmetric" | "two-col" | "full";
+  proofCards: CraftProofCard[];
 }
 
 export interface CapabilityGroup {
@@ -40,6 +77,17 @@ export interface CapabilityGroup {
   title: string;
   description: string;
   items: string[];
+}
+
+function singleScreenViews(screens: ProjectScreen[]): ProjectView[] {
+  return screens.map((screen, screenIndex) => ({
+    kind: "single",
+    label: screen.label,
+    captionTitle: screen.label,
+    captionBody: screen.caption,
+    screenIndex,
+    screen,
+  }));
 }
 
 export const profile = {
@@ -65,6 +113,134 @@ export const navLinks = [
   { id: "contact", label: "Contact" },
 ];
 
+const dapurGoScreens: ProjectScreen[] = [
+  {
+    src: "/images/dapurgo-3.webp",
+    label: "Product Catalog",
+    caption: "Product CRUD table with search, date filtering, unit tracking, and pagination.",
+    width: 1440,
+    height: 689,
+    orientation: "landscape",
+  },
+  {
+    src: "/images/dapurgo-2.webp",
+    label: "Customer Directory",
+    caption: "Customer records view organizing account tiers, WhatsApp contacts, and delivery addresses.",
+    width: 1440,
+    height: 691,
+    orientation: "landscape",
+  },
+  {
+    src: "/images/dapurgo-4.webp",
+    label: "Dish Management",
+    caption: "Dish and side-item inventory screen with author attribution and edit actions.",
+    width: 1440,
+    height: 685,
+    orientation: "landscape",
+  },
+];
+
+const inventoryScreens: ProjectScreen[] = [
+  {
+    src: "/images/inventaris-1.webp",
+    label: "Analytics Dashboard",
+    caption: "Condition breakdown chart, status summary tiles, and recent lab equipment loans.",
+    width: 1440,
+    height: 656,
+    orientation: "landscape",
+  },
+  {
+    src: "/images/inventaris-2.webp",
+    label: "Asset Registry",
+    caption: "Paginated laboratory asset table with hardware location, status badges, and row actions.",
+    width: 1440,
+    height: 654,
+    orientation: "landscape",
+  },
+  {
+    src: "/images/inventaris-3.webp",
+    label: "Loan Tracking",
+    caption: "Equipment checkout and return schedule tracking active and completed student loans.",
+    width: 1440,
+    height: 654,
+    orientation: "landscape",
+  },
+  {
+    src: "/images/inventaris-4.webp",
+    label: "Role Access Control",
+    caption: "User management matrix assigning RBAC roles across lab staff and supervisors.",
+    width: 1440,
+    height: 654,
+    orientation: "landscape",
+  },
+];
+
+const clipSyncScreens: ProjectScreen[] = [
+  {
+    src: "/images/clipsync-2.webp",
+    label: "Live Clipboard Room",
+    caption: "Shared session streaming code snippets and downloadable file cards in real time.",
+    width: 1440,
+    height: 716,
+    orientation: "landscape",
+  },
+  {
+    src: "/images/clipsync-4.webp",
+    label: "QR Code Pairing",
+    caption: "Share Room modal generating scannable LAN QR links for instant mobile handoff.",
+    width: 1440,
+    height: 713,
+    orientation: "landscape",
+  },
+  {
+    src: "/images/clipsync-3.webp",
+    label: "Mobile Browser View",
+    caption: "Phone layout running directly on local network IP with responsive snippet wrapping.",
+    width: 519,
+    height: 1100,
+    orientation: "portrait",
+  },
+];
+
+const spaceBridgeScreens: [ProjectScreen, ProjectScreen, ProjectScreen, ProjectScreen] = [
+  {
+    src: "/images/SpaceBridge-2.webp",
+    label: "Cloud Notes · Light",
+    caption: "Synced note and checklist feed displaying Cloud Firestore and Drive connection status.",
+    width: 522,
+    height: 1100,
+    orientation: "portrait",
+    theme: "light",
+  },
+  {
+    src: "/images/SpaceBridge-6.webp",
+    label: "Drive Hub · Light",
+    caption: "In-app /SpaceBridge Google Drive browser with category chips and upload trigger.",
+    width: 523,
+    height: 1100,
+    orientation: "portrait",
+    theme: "light",
+  },
+  {
+    src: "/images/SpaceBridge-5.webp",
+    label: "Checklist Editor · Dark",
+    caption: "Dark mode checklist editor tracking completion percentage alongside quick Drive attachments.",
+    width: 523,
+    height: 1100,
+    orientation: "portrait",
+    theme: "dark",
+  },
+  {
+    src: "/images/SpaceBridge-7.webp",
+    label: "Drive Hub · Dark",
+    caption: "Material 3 dark theme Drive catalog filtering documents, images, and spreadsheets.",
+    width: 525,
+    height: 1100,
+    orientation: "portrait",
+    theme: "dark",
+  },
+];
+
 export const projects: ProjectItem[] = [
   {
     id: 1,
@@ -85,32 +261,8 @@ export const projects: ProjectItem[] = [
       "Delivered features alongside backend engineers using GitLab merge flows and ClickUp sprint tracking.",
     ],
     accessLabel: "Internal company system",
-    screens: [
-      {
-        src: "/images/dapurgo-3.png",
-        label: "Product Catalog",
-        caption: "Product CRUD table with search, date filtering, unit tracking, and pagination.",
-        width: 1863,
-        height: 892,
-        orientation: "landscape",
-      },
-      {
-        src: "/images/dapurgo-2.png",
-        label: "Customer Directory",
-        caption: "Customer records view organizing account tiers, WhatsApp contacts, and delivery addresses.",
-        width: 1863,
-        height: 894,
-        orientation: "landscape",
-      },
-      {
-        src: "/images/dapurgo-4.png",
-        label: "Dish Management",
-        caption: "Dish and side-item inventory screen with author attribution and edit actions.",
-        width: 1865,
-        height: 887,
-        orientation: "landscape",
-      },
-    ],
+    screens: dapurGoScreens,
+    views: singleScreenViews(dapurGoScreens),
   },
   {
     id: 2,
@@ -130,40 +282,8 @@ export const projects: ProjectItem[] = [
       "Built Chart.js asset condition analytics, dark mode support, and automated PDF/CSV export pipelines.",
     ],
     accessLabel: "Deployed lab system",
-    screens: [
-      {
-        src: "/images/inventaris-1.png",
-        label: "Analytics Dashboard",
-        caption: "Condition breakdown chart, status summary tiles, and recent lab equipment loans.",
-        width: 1843,
-        height: 839,
-        orientation: "landscape",
-      },
-      {
-        src: "/images/inventaris-2.png",
-        label: "Asset Registry",
-        caption: "Paginated laboratory asset table with hardware location, status badges, and row actions.",
-        width: 1840,
-        height: 836,
-        orientation: "landscape",
-      },
-      {
-        src: "/images/inventaris-3.png",
-        label: "Loan Tracking",
-        caption: "Equipment checkout and return schedule tracking active and completed student loans.",
-        width: 1844,
-        height: 837,
-        orientation: "landscape",
-      },
-      {
-        src: "/images/inventaris-4.png",
-        label: "Role Access Control",
-        caption: "User management matrix assigning RBAC roles across lab staff and supervisors.",
-        width: 1845,
-        height: 838,
-        orientation: "landscape",
-      },
-    ],
+    screens: inventoryScreens,
+    views: singleScreenViews(inventoryScreens),
   },
   {
     id: 3,
@@ -185,32 +305,8 @@ export const projects: ProjectItem[] = [
     ],
     github: "https://github.com/TitoAdhitya06/ClipSync",
     accessLabel: "Open-source on GitHub",
-    screens: [
-      {
-        src: "/images/clipsync-2.png",
-        label: "Live Clipboard Room",
-        caption: "Shared session streaming code snippets and downloadable file cards in real time.",
-        width: 1863,
-        height: 926,
-        orientation: "landscape",
-      },
-      {
-        src: "/images/clipsync-4.png",
-        label: "QR Code Pairing",
-        caption: "Share Room modal generating scannable LAN QR links for instant mobile handoff.",
-        width: 1861,
-        height: 921,
-        orientation: "landscape",
-      },
-      {
-        src: "/images/clipsync-3.jpg",
-        label: "Mobile Browser View",
-        caption: "Phone layout running directly on local network IP with responsive snippet wrapping.",
-        width: 1220,
-        height: 2587,
-        orientation: "portrait",
-      },
-    ],
+    screens: clipSyncScreens,
+    views: singleScreenViews(clipSyncScreens),
   },
   {
     id: 4,
@@ -240,43 +336,23 @@ export const projects: ProjectItem[] = [
     ],
     github: "https://github.com/TitoAdhitya06/SpaceBridge",
     accessLabel: "Open-source on GitHub",
-    isDualPortrait: true,
-    screens: [
+    screens: spaceBridgeScreens,
+    views: [
       {
-        src: "/images/SpaceBridge-2.jpeg",
-        label: "Cloud Notes · Light",
-        caption: "Synced note and checklist feed displaying Cloud Firestore and Drive connection status.",
-        width: 610,
-        height: 1286,
-        orientation: "portrait",
-        theme: "light",
+        kind: "pair",
+        label: "Light UI",
+        captionTitle: "Light UI Pair",
+        captionBody: "Synced Firestore notes and checklists paired with the /SpaceBridge Google Drive catalog.",
+        screenIndex: 0,
+        screens: [spaceBridgeScreens[0], spaceBridgeScreens[1]],
       },
       {
-        src: "/images/SpaceBridge-6.jpeg",
-        label: "Drive Hub · Light",
-        caption: "In-app /SpaceBridge Google Drive browser with category chips and upload trigger.",
-        width: 610,
-        height: 1284,
-        orientation: "portrait",
-        theme: "light",
-      },
-      {
-        src: "/images/SpaceBridge-5.jpeg",
-        label: "Checklist Editor · Dark",
-        caption: "Dark mode checklist editor tracking completion percentage alongside quick Drive attachments.",
-        width: 610,
-        height: 1282,
-        orientation: "portrait",
-        theme: "dark",
-      },
-      {
-        src: "/images/SpaceBridge-7.jpeg",
-        label: "Drive Hub · Dark",
-        caption: "Material 3 dark theme Drive catalog filtering documents, images, and spreadsheets.",
-        width: 763,
-        height: 1600,
-        orientation: "portrait",
-        theme: "dark",
+        kind: "pair",
+        label: "Dark UI",
+        captionTitle: "Dark UI Pair",
+        captionBody: "Material 3 dark theme checklist editor paired with the dark Google Drive file hub.",
+        screenIndex: 2,
+        screens: [spaceBridgeScreens[2], spaceBridgeScreens[3]],
       },
     ],
   },
@@ -304,6 +380,49 @@ export const craftTracks: CraftTrack[] = [
         stack: ["Kotlin", "Jetpack Compose", "Material 3", "WorkManager", "Firestore"],
       },
     ],
+    proofLayout: "asymmetric",
+    proofCards: [
+      {
+        eyebrow: "WEB REAL-TIME · CLIPSYNC",
+        accent: "mint",
+        meta: "Nuxt · Bun · Redis Pub/Sub",
+        caption:
+          "Real-time room session exchanging code blocks and binary files up to 50 MB across devices on the same Wi-Fi network.",
+        span: "wide",
+        layout: "landscape",
+        images: [
+          {
+            src: "/images/clipsync-2.webp",
+            alt: "ClipSync shared LAN room streaming code snippets and files",
+            width: 1440,
+            height: 716,
+          },
+        ],
+      },
+      {
+        eyebrow: "NATIVE ANDROID · SPACEBRIDGE",
+        accent: "highlighter",
+        meta: "Kotlin · Compose · Material 3",
+        caption:
+          "Offline-first Firestore checklist editor paired with in-app Google Drive file browsing and WorkManager chunked transfers.",
+        span: "narrow",
+        layout: "portrait-pair",
+        images: [
+          {
+            src: "/images/SpaceBridge-5.webp",
+            alt: "SpaceBridge dark theme checklist editor",
+            width: 523,
+            height: 1100,
+          },
+          {
+            src: "/images/SpaceBridge-7.webp",
+            alt: "SpaceBridge dark theme Google Drive catalog",
+            width: 525,
+            height: 1100,
+          },
+        ],
+      },
+    ],
   },
   {
     id: "web",
@@ -326,6 +445,37 @@ export const craftTracks: CraftTrack[] = [
         stack: ["Nuxt", "Bun", "Redis", "WebSocket", "Docker"],
       },
     ],
+    proofLayout: "two-col",
+    proofCards: [
+      {
+        eyebrow: "DAPURGO · CRUD TABLES",
+        accent: "mint",
+        meta: "Vue.js · REST API",
+        layout: "landscape",
+        images: [
+          {
+            src: "/images/dapurgo-3.webp",
+            alt: "DapurGo product CRUD table",
+            width: 1440,
+            height: 689,
+          },
+        ],
+      },
+      {
+        eyebrow: "INVENTORY SPA · TELEMETRY",
+        accent: "highlighter",
+        meta: "Laravel · Inertia.js · Chart.js",
+        layout: "landscape",
+        images: [
+          {
+            src: "/images/inventaris-1.webp",
+            alt: "Laboratory Inventory Management analytics dashboard",
+            width: 1440,
+            height: 656,
+          },
+        ],
+      },
+    ],
   },
   {
     id: "android",
@@ -346,6 +496,35 @@ export const craftTracks: CraftTrack[] = [
         detail:
           "Buffered chunked streaming through AndroidX WorkManager tracks transfer progress and resumes cleanly after connectivity drops.",
         stack: ["Google Drive API", "WorkManager", "Cloud Firestore", "Material 3"],
+      },
+    ],
+    proofLayout: "full",
+    proofCards: [
+      {
+        eyebrow: "SPACEBRIDGE NATIVE UI STATES",
+        accent: "highlighter",
+        meta: "Light Feed · Dark Checklist Editor · Dark Drive Hub",
+        layout: "portrait-trio",
+        images: [
+          {
+            src: "/images/SpaceBridge-2.webp",
+            alt: "SpaceBridge Cloud Firestore synced notes feed",
+            width: 522,
+            height: 1100,
+          },
+          {
+            src: "/images/SpaceBridge-5.webp",
+            alt: "SpaceBridge checklist progress editor in dark theme",
+            width: 523,
+            height: 1100,
+          },
+          {
+            src: "/images/SpaceBridge-7.webp",
+            alt: "SpaceBridge dark theme Google Drive catalog",
+            width: 525,
+            height: 1100,
+          },
+        ],
       },
     ],
   },

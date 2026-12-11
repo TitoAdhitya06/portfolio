@@ -40,6 +40,7 @@ html {
   background-color: var(--bg);
   color: var(--text-primary);
   font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  font-size-adjust: from-font;
 }
 
 body {
@@ -134,11 +135,18 @@ body {
   /* Typography helpers */
   .font-display {
     font-family: "Fraunces", Georgia, serif;
+    font-size-adjust: from-font;
   }
 
   .font-mono-tabular {
     font-family: "JetBrains Mono", ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
+    font-size-adjust: from-font;
+  }
+
+  .section-defer {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 720px;
   }
 
   /* Sticky adaptive header */
@@ -296,7 +304,7 @@ body {
   }
 
   .field-error {
-    display: none;
+    display: flex;
     align-items: center;
     gap: 6px;
     margin-top: 6px;
@@ -305,13 +313,9 @@ body {
     font-weight: 500;
   }
 
-  .field-input:is(:user-invalid, .user-invalid-fallback) {
+  .field-input.field-invalid {
     border-color: var(--danger);
     background-color: #FDF0EE;
-  }
-
-  .field-input:is(:user-invalid, .user-invalid-fallback) + .field-error {
-    display: flex;
   }
 }
 
